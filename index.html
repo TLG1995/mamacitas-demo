@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamacitas | Authentic Mexican Kitchen - Denver, CO</title>
+    <meta name="description" content="Mamacitas serves authentic Mexican cuisine on Federal Blvd in Denver. Fresh, homemade food made with love. Dine-in, takeout & delivery. Open Wed-Sun.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warm-red: #C4402F;
+            --deep-red: #8B1A1A;
+            --gold: #D4A853;
+            --cream: #FFF8F0;
+            --dark: #1A1A1A;
+            --warm-gray: #4A4A4A;
+            --light-gray: #F5F0EB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--cream);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26,26,26,0.75), rgba(139,26,26,0.65)),
+                        url('img/hero.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="1" fill="rgba(255,255,255,0.03)"/></svg>') repeat;
+            background-size: 20px 20px;
+        }
+
+        .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border-radius: 2px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-rating {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover { background: #E8BD6A; transform: translateY(-2px); }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(26,26,26,0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        /* SECTIONS */
+        section { padding: 5rem 2rem; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        .section-header p {
+            color: var(--warm-gray);
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ABOUT */
+        .about { background: white; }
+
+        .about-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* FOOD GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover { transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            .gallery { grid-template-columns: 1fr; }
+            .gallery img { height: 200px; }
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-text p {
+            color: var(--warm-gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* MENU */
+        .menu { background: var(--cream); }
+
+        .menu-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .menu-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .menu-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .menu-item:last-child { border-bottom: none; }
+
+        .menu-item-name { font-weight: 500; font-size: 0.95rem; }
+
+        .menu-item-price { color: var(--warm-red); font-weight: 600; font-size: 0.9rem; }
+
+        .menu-item-desc {
+            font-size: 0.8rem;
+            color: var(--warm-gray);
+            font-weight: 300;
+            margin-top: 0.2rem;
+        }
+
+        /* REVIEWS */
+        .reviews { background: white; }
+
+        .reviews-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            position: absolute;
+            top: 0.5rem;
+            left: 1rem;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .review-stars { color: var(--gold); margin-bottom: 0.75rem; margin-top: 1rem; }
+
+        .review-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--warm-gray);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .review-author { font-weight: 600; font-size: 0.85rem; }
+        .review-source { font-size: 0.75rem; color: var(--warm-gray); }
+
+        /* HOURS & LOCATION */
+        .info { background: var(--dark); color: white; }
+
+        .info-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .info .section-header h2 { color: white; }
+        .info .section-header p { color: rgba(255,255,255,0.6); }
+
+        .info-block h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .info-block p, .info-block li {
+            color: rgba(255,255,255,0.8);
+            line-height: 2;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .info-block ul { list-style: none; }
+
+        .info-block a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .info-block a:hover { text-decoration: underline; }
+
+        .day-hours {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .day-name { font-weight: 500; }
+
+        /* ORDER CTA */
+        .order-cta {
+            background: linear-gradient(135deg, var(--warm-red), var(--deep-red));
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .order-cta h2 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-cta p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .about-image { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="navbar">
+    <a href="#" class="nav-logo">Mamacitas</a>
+    <ul class="nav-links">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#info">Visit Us</a></li>
+        <li><a href="tel:3039551091" class="btn btn-primary" style="padding:0.5rem 1.2rem; font-size:0.75rem;">Order Now</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Est. Denver, Colorado</div>
+        <h1>Mamacitas</h1>
+        <p class="hero-tagline">Authentic Mexican kitchen on Federal Blvd.<br>Made from scratch. Made with love. Made for you.</p>
+        <div class="hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="hero-rating">4.9 stars &middot; 210+ Google Reviews</p>
+        <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="tel:3039551091" class="btn btn-outline">Call to Order</a>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="about-grid">
+        <div class="about-image">
+            <img src="img/food2.jpg" alt="Fresh ingredients on the grill at Mamacitas" loading="lazy">
+        </div>
+        <div class="about-text">
+            <h3>A Taste of Home on Federal</h3>
+            <p>At Mamacitas, every dish tells a story. We bring the bold, authentic flavors of Mexico to Denver's Federal Boulevard — the heart of the city's Latin food scene.</p>
+            <p>Our kitchen is built on family recipes passed down through generations. Fresh ingredients, hand-made tortillas, and sauces that take hours to prepare. No shortcuts, no compromises.</p>
+            <p>Whether you're stopping by for a quick lunch or bringing the whole family for dinner, you'll leave feeling like you just ate at abuela's house.</p>
+        </div>
+    </div>
+</section>
+
+<section class="menu" id="menu">
+    <div class="section-header">
+        <h2>Our Menu</h2>
+        <div class="divider"></div>
+        <p>Fresh, authentic flavors made from scratch daily</p>
+    </div>
+    <div class="gallery">
+        <img src="img/hero.jpg" alt="Burritos and torta with fresh green salsa at Mamacitas" loading="lazy">
+        <img src="img/food2.jpg" alt="Grilled shrimp, avocado, and fresh ingredients" loading="lazy">
+        <img src="img/food3.jpg" alt="Massive burrito packed with fresh ingredients" loading="lazy">
+    </div>
+    <div class="menu-grid">
+        <div class="menu-category">
+            <h3>Tacos</h3>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Tacos al Pastor</div>
+                    <div class="menu-item-desc">Marinated pork, pineapple, cilantro, onion</div>
+                </div>
+                <span class="menu-item-price">$3.50</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Tacos de Carne Asada</div>
+                    <div class="menu-item-desc">Grilled steak, fresh salsa, lime</div>
+                </div>
+                <span class="menu-item-price">$4.00</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Tacos de Birria</div>
+                    <div class="menu-item-desc">Slow-braised beef, consomm&eacute; for dipping</div>
+                </div>
+                <span class="menu-item-price">$4.50</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Tacos de Carnitas</div>
+                    <div class="menu-item-desc">Crispy pulled pork, pickled onion</div>
+                </div>
+                <span class="menu-item-price">$3.50</span>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>Burritos</h3>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Burrito Supreme</div>
+                    <div class="menu-item-desc">Choice of meat, rice, beans, cheese, sour cream</div>
+                </div>
+                <span class="menu-item-price">$12.00</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Burrito Mojado</div>
+                    <div class="menu-item-desc">Smothered in red or green sauce</div>
+                </div>
+                <span class="menu-item-price">$14.00</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Breakfast Burrito</div>
+                    <div class="menu-item-desc">Eggs, chorizo, potatoes, cheese, green chile</div>
+                </div>
+                <span class="menu-item-price">$10.00</span>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>Plates</h3>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Enchiladas (3pc)</div>
+                    <div class="menu-item-desc">Red or green sauce, rice & beans</div>
+                </div>
+                <span class="menu-item-price">$13.00</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Chile Relleno Plate</div>
+                    <div class="menu-item-desc">Stuffed poblano, rice & beans</div>
+                </div>
+                <span class="menu-item-price">$14.00</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Quesadilla Grande</div>
+                    <div class="menu-item-desc">Flour tortilla, cheese, choice of meat</div>
+                </div>
+                <span class="menu-item-price">$11.00</span>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h3>Drinks & Sides</h3>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Horchata</div>
+                    <div class="menu-item-desc">House-made rice milk, cinnamon</div>
+                </div>
+                <span class="menu-item-price">$3.50</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Jamaica</div>
+                    <div class="menu-item-desc">Hibiscus flower tea</div>
+                </div>
+                <span class="menu-item-price">$3.50</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Guacamole & Chips</div>
+                    <div class="menu-item-desc">Fresh-made daily</div>
+                </div>
+                <span class="menu-item-price">$7.00</span>
+            </div>
+            <div class="menu-item">
+                <div>
+                    <div class="menu-item-name">Elote</div>
+                    <div class="menu-item-desc">Mexican street corn, mayo, cotija, chili</div>
+                </div>
+                <span class="menu-item-price">$5.00</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <div class="section-header">
+        <h2>What Denver Says</h2>
+        <div class="divider"></div>
+        <p>Real reviews from real customers</p>
+    </div>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-text">Interesting menu, the food was delicious, and the service was top class. This place is a hidden gem on Federal!</p>
+            <p class="review-author">Google Reviewer</p>
+            <p class="review-source">via Google Reviews</p>
+        </div>
+        <div class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-text">Best Mexican food I've had in Denver. The portions are generous and everything tastes homemade. We'll be back every week.</p>
+            <p class="review-author">Local Regular</p>
+            <p class="review-source">via Google Reviews</p>
+        </div>
+        <div class="review-card">
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-text">The staff made us feel like family. Food came out fast, fresh, and absolutely packed with flavor. 4.9 stars is well deserved.</p>
+            <p class="review-author">First-time Visitor</p>
+            <p class="review-source">via Google Reviews</p>
+        </div>
+    </div>
+</section>
+
+<section class="order-cta">
+    <h2>Ready to Eat?</h2>
+    <p>Call ahead for takeout or stop by for dine-in. We can't wait to feed you.</p>
+    <a href="tel:3039551091" class="btn btn-primary" style="font-size:1rem; padding:1rem 3rem;">Call (303) 955-1091</a>
+</section>
+
+<section class="info" id="info">
+    <div class="section-header">
+        <h2>Visit Mamacitas</h2>
+        <div class="divider"></div>
+    </div>
+    <div class="info-grid">
+        <div class="info-block">
+            <h3>Hours</h3>
+            <ul>
+                <li class="day-hours"><span class="day-name">Monday</span> <span>Closed</span></li>
+                <li class="day-hours"><span class="day-name">Tuesday</span> <span>Closed</span></li>
+                <li class="day-hours"><span class="day-name">Wednesday</span> <span>11am - 8pm</span></li>
+                <li class="day-hours"><span class="day-name">Thursday</span> <span>11am - 8pm</span></li>
+                <li class="day-hours"><span class="day-name">Friday</span> <span>11am - 8pm</span></li>
+                <li class="day-hours"><span class="day-name">Saturday</span> <span>11am - 8pm</span></li>
+                <li class="day-hours"><span class="day-name">Sunday</span> <span>11am - 8pm</span></li>
+            </ul>
+        </div>
+        <div class="info-block">
+            <h3>Location</h3>
+            <p>924 S Federal Blvd<br>Denver, CO 80219</p>
+            <p style="margin-top:0.5rem">Located in Heang Plaza</p>
+            <p style="margin-top:1rem"><a href="https://maps.google.com/?q=924+S+Federal+Blvd+Denver+CO+80219" target="_blank">Get Directions &rarr;</a></p>
+        </div>
+        <div class="info-block">
+            <h3>Contact</h3>
+            <p>Phone: <a href="tel:3039551091">(303) 955-1091</a></p>
+            <p style="margin-top:1.5rem; font-size:0.85rem; color: rgba(255,255,255,0.5);">
+                Dine-in &middot; Takeout &middot; Delivery
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Mamacitas | 924 S Federal Blvd, Denver, CO 80219 | (303) 955-1091</p>
+</footer>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+
+</body>
+</html>
